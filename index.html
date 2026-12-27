@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mikolaj — Custom Discord/Telegram Bots, Python Automation &amp; Fast Web Builds</title>
+  <meta name="description" content="Solo developer building custom Discord & Telegram bots ($40-$120), Python scrapers & automation ($50-$150), and fast web fixes ($50-$120) in 24-48h. Text/DM only." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="brand-name">Mikolaj</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-role">Solo Developer · 24–48h Turnaround</span>
+      </div>
+      <nav class="topbar-actions" aria-label="Primary">
+        <a class="nav-link" href="#services">Pricing</a>
+        <a class="nav-link" href="#web-demos">Web Demos</a>
+        <a class="btn btn-sm btn-primary" href="mailto:nchurpita2@gmail.com">nchurpita2@gmail.com</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="availability-pill">
+            <span class="pill-indicator"></span>
+            Available for $40–$150 quick builds · Text / DM only
+          </div>
+          <h1>Mikolaj — Custom Discord/Telegram Bots, Python Automation &amp; Fast Web Builds</h1>
+          <p class="hero-sub">
+            Clean, tested code delivered directly without middlemen or calls. Tell me what you need automated or fixed, review the working build in action, and wrap up smoothly.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#simulator">Try Live Bot Demo</a>
+            <a class="btn btn-ghost" href="#services">See Services &amp; Rates</a>
+          </div>
+          <dl class="quick-specs">
+            <div>
+              <dt>Stack</dt>
+              <dd>Python, discord.py, aiogram, JS / React</dd>
+            </div>
+            <div>
+              <dt>Delivery</dt>
+              <dd>24–48h for most tasks</dd>
+            </div>
+            <div>
+              <dt>Workflow</dt>
+              <dd>Text / DM only · Direct handoff</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="simulator-shell" id="simulator" aria-label="Interactive Live Discord Bot Simulator">
+          <div class="discord-window">
+            <div class="discord-header">
+              <div class="channel-title">
+                <span class="hash">#</span>
+                <span>bot-playground</span>
+                <span class="bot-badge">APP</span>
+              </div>
+              <span class="sim-hint">Click a command below</span>
+            </div>
+
+            <div class="discord-feed" id="discordFeed" role="log" aria-live="polite">
+              <div class="msg-row">
+                <div class="avatar avatar-bot" aria-hidden="true">M</div>
+                <div class="msg-body">
+                  <div class="msg-meta">
+                    <span class="msg-author">MikolajBot</span>
+                    <span class="bot-tag">BOT</span>
+                    <span class="msg-time">Today at 01:10</span>
+                  </div>
+                  <p class="msg-text">Interactive preview ready. Trigger <code>/alert</code>, <code>/ticket</code>, or <code>/stats</code> below to inspect real embed output.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="discord-controls">
+              <div class="command-bar" role="group" aria-label="Bot slash commands">
+                <button type="button" class="cmd-btn" data-cmd="alert">
+                  <span class="cmd-slash">/</span>alert
+                </button>
+                <button type="button" class="cmd-btn" data-cmd="ticket">
+                  <span class="cmd-slash">/</span>ticket
+                </button>
+                <button type="button" class="cmd-btn" data-cmd="stats">
+                  <span class="cmd-slash">/</span>stats
+                </button>
+                <button type="button" class="cmd-clear" id="clearFeed" title="Reset chat preview">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Fixed-Scope Services &amp; Transparent Rates</h2>
+          <p>Scoped for 24–48h execution. Source code and clean setup instructions included on handoff.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="service-card">
+            <div class="card-top">
+              <span class="tag">Bots</span>
+              <span class="eta">24–48h</span>
+            </div>
+            <h3>Discord &amp; Telegram Bots</h3>
+            <div class="price">$40–$120</div>
+            <p>Slash-command bots built with <code>discord.py</code> or <code>aiogram</code> — reliable, documented, and ready to self-host or run on your VPS.</p>
+            <ul class="feature-list">
+              <li>Ticket panels with buttons &amp; transcripts</li>
+              <li>Reaction roles &amp; server moderation rules</li>
+              <li>Webhook / API alerts &amp; game utilities</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="card-top">
+              <span class="tag">Automation</span>
+              <span class="eta">24–48h</span>
+            </div>
+            <h3>Python Scripts &amp; Scrapers</h3>
+            <div class="price">$50–$150</div>
+            <p>Clean Python scripts that replace manual copy-paste work, pull structured data from public feeds/APIs, and alert you when numbers move.</p>
+            <ul class="feature-list">
+              <li>Price, stock &amp; listing monitors</li>
+              <li>Clean export to CSV, JSON, or Google Sheets</li>
+              <li>Scheduled file, webhook &amp; API automation</li>
+            </ul>
+          </article>
+
+          <article class="service-card" id="web-demos">
+            <div class="card-top">
+              <span class="tag">Frontend</span>
+              <span class="eta">24h</span>
+            </div>
+            <h3>Landing Pages &amp; Frontend Fixes</h3>
+            <div class="price">$50–$120</div>
+            <p>Fast mobile-ready HTML, CSS, JavaScript, or React pages and layout repairs — responsive down to 375px with zero bloated dependencies.</p>
+            <ul class="feature-list">
+              <li>Broken mobile layout &amp; CSS bug fixes</li>
+              <li>Fast single-page product &amp; service sites</li>
+              <li>Interactive calculators, forms &amp; embeds</li>
+            </ul>
+            <div class="demo-links">
+              <span class="demo-label">Live frontend builds:</span>
+              <a href="https://matipruch.github.io/autoserwis-gdynia-demo/" target="_blank" rel="noopener noreferrer">AutoSerwis Demo</a>
+              <a href="https://matipruch.github.io/remonty-gdynia-demo/" target="_blank" rel="noopener noreferrer">Remonty Demo</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-strip" id="contact">
+      <div class="container contact-box">
+        <div>
+          <h2>Ready to Ship Your Bot, Script, or Fix?</h2>
+          <p class="contact-note">Text / DM only — fast replies, no calls needed. Send your task details and target budget to get started.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:nchurpita2@gmail.com">Email nchurpita2@gmail.com</a>
+          <button type="button" class="btn btn-ghost" id="copyEmailBtn" data-email="nchurpita2@gmail.com">Copy E-mail</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Mikolaj · Independent Developer</span>
+      <span>Contact: <a href="mailto:nchurpita2@gmail.com">nchurpita2@gmail.com</a> · Text / DM only</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
