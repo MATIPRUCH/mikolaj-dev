@@ -59,43 +59,105 @@
           </dl>
         </div>
 
-        <div class="simulator-shell" id="simulator" aria-label="Interactive Live Discord Bot Simulator">
+        <div class="simulator-shell" id="simulator" aria-label="Interactive Live Developer Simulators">
           <div class="discord-window">
-            <div class="discord-header">
-              <div class="channel-title">
-                <span class="hash">#</span>
-                <span>bot-playground</span>
-                <span class="bot-badge">APP</span>
-              </div>
-              <span class="sim-hint">Click a command below</span>
+            <div class="sim-tabs" role="tablist" aria-label="Interactive Demo Mode">
+              <button type="button" class="sim-tab is-active" role="tab" aria-selected="true" aria-controls="panel-discord" id="tab-discord" data-sim-tab="discord">
+                Discord Bot Demo
+              </button>
+              <button type="button" class="sim-tab" role="tab" aria-selected="false" aria-controls="panel-ecom" id="tab-ecom" data-sim-tab="ecom">
+                Shopify / API Sync Demo
+              </button>
             </div>
 
-            <div class="discord-feed" id="discordFeed" role="log" aria-live="polite">
-              <div class="msg-row">
-                <div class="avatar avatar-bot" aria-hidden="true">M</div>
-                <div class="msg-body">
-                  <div class="msg-meta">
-                    <span class="msg-author">MikolajBot</span>
-                    <span class="bot-tag">BOT</span>
-                    <span class="msg-time">Today at 01:10</span>
+            <div class="sim-panel is-active" id="panel-discord" role="tabpanel" aria-labelledby="tab-discord">
+              <div class="discord-header">
+                <div class="channel-title">
+                  <span class="hash">#</span>
+                  <span>bot-playground</span>
+                  <span class="bot-badge">APP</span>
+                </div>
+                <span class="sim-hint">Click a command below</span>
+              </div>
+
+              <div class="discord-feed" id="discordFeed" role="log" aria-live="polite">
+                <div class="msg-row">
+                  <div class="avatar avatar-bot" aria-hidden="true">M</div>
+                  <div class="msg-body">
+                    <div class="msg-meta">
+                      <span class="msg-author">MikolajBot</span>
+                      <span class="bot-tag">BOT</span>
+                      <span class="msg-time">Today at 01:10</span>
+                    </div>
+                    <p class="msg-text">Interactive preview ready. Trigger <code>/alert</code>, <code>/ticket</code>, or <code>/stats</code> below to inspect real embed output.</p>
                   </div>
-                  <p class="msg-text">Interactive preview ready. Trigger <code>/alert</code>, <code>/ticket</code>, or <code>/stats</code> below to inspect real embed output.</p>
+                </div>
+              </div>
+
+              <div class="discord-controls">
+                <div class="command-bar" role="group" aria-label="Bot slash commands">
+                  <button type="button" class="cmd-btn" data-cmd="alert">
+                    <span class="cmd-slash">/</span>alert
+                  </button>
+                  <button type="button" class="cmd-btn" data-cmd="ticket">
+                    <span class="cmd-slash">/</span>ticket
+                  </button>
+                  <button type="button" class="cmd-btn" data-cmd="stats">
+                    <span class="cmd-slash">/</span>stats
+                  </button>
+                  <button type="button" class="cmd-clear" id="clearFeed" title="Reset chat preview">Reset</button>
                 </div>
               </div>
             </div>
 
-            <div class="discord-controls">
-              <div class="command-bar" role="group" aria-label="Bot slash commands">
-                <button type="button" class="cmd-btn" data-cmd="alert">
-                  <span class="cmd-slash">/</span>alert
-                </button>
-                <button type="button" class="cmd-btn" data-cmd="ticket">
-                  <span class="cmd-slash">/</span>ticket
-                </button>
-                <button type="button" class="cmd-btn" data-cmd="stats">
-                  <span class="cmd-slash">/</span>stats
-                </button>
-                <button type="button" class="cmd-clear" id="clearFeed" title="Reset chat preview">Reset</button>
+            <div class="sim-panel" id="panel-ecom" role="tabpanel" aria-labelledby="tab-ecom" hidden>
+              <div class="discord-header">
+                <div class="channel-title">
+                  <span class="hash">~</span>
+                  <span>sync-worker.py</span>
+                  <span class="bot-badge ecom-badge">200 OK</span>
+                </div>
+                <span class="sim-hint">Zero monthly app fees</span>
+              </div>
+
+              <div class="ecom-feed" id="ecomFeed" role="log" aria-live="polite">
+                <div class="ecom-sheet-wrap">
+                  <div class="ecom-pane-label">Google Sheets · Orders &amp; Inventory Sync</div>
+                  <table class="ecom-table">
+                    <thead>
+                      <tr>
+                        <th>Order</th>
+                        <th>Item</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ecomSheetBody">
+                      <tr>
+                        <td>#4107</td>
+                        <td>Ceramic Vase Set</td>
+                        <td>$64</td>
+                        <td><span class="pill-ok">Synced</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="ecom-events" id="ecomEvents">
+                  <div class="ecom-event">
+                    <span class="pill-ok">READY</span>
+                    <span>Click an action below to test live order sync, 5,000-SKU batching, or stock alerts.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="discord-controls">
+                <div class="command-bar" role="group" aria-label="E-commerce sync actions">
+                  <button type="button" class="cmd-btn ecom-btn" data-ecom="order">Simulate Shopify Order</button>
+                  <button type="button" class="cmd-btn ecom-btn" data-ecom="batch">Batch Sync 5,000 SKUs</button>
+                  <button type="button" class="cmd-btn ecom-btn" data-ecom="stock">Check Stock Alert</button>
+                  <button type="button" class="cmd-clear" id="clearEcom" title="Reset e-commerce preview">Reset</button>
+                </div>
               </div>
             </div>
           </div>

@@ -168,4 +168,145 @@
       }
     });
   }
+
+  // Simulator tab switching
+  const simTabs = document.querySelectorAll("[data-sim-tab]");
+  const simPanels = document.querySelectorAll(".sim-panel");
+  simTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.getAttribute("data-sim-tab");
+      simTabs.forEach((t) => {
+        const active = t.getAttribute("data-sim-tab") === target;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      simPanels.forEach((panel) => {
+        const show = panel.id === `panel-${target}`;
+        panel.classList.toggle("is-active", show);
+        panel.hidden = !show;
+      });
+    });
+  });
+
+  // Live E-commerce & API Automation Simulator
+  const ecomFeed = document.getElementById("ecomFeed");
+  const ecomSheetBody = document.getElementById("ecomSheetBody");
+  const ecomEvents = document.getElementById("ecomEvents");
+  const ecomButtons = document.querySelectorAll("[data-ecom]");
+  const clearEcomBtn = document.getElementById("clearEcom");
+
+  let nextOrderId = 4108;
+  const SAMPLE_ORDERS = [
+    { item: "Linen Hair Bow Set", total: "$38" },
+    { item: "Custom 3D Prop Kit", total: "$92" },
+    { item: "Handmade Resin Bowl", total: "$54" },
+  ];
+  let batchTimer = null;
+
+  function appendEcomEvent(html) {
+    const card = document.createElement("div");
+    card.className = "ecom-event";
+    card.innerHTML = html;
+    ecomEvents.appendChild(card);
+    ecomFeed.scrollTop = ecomFeed.scrollHeight;
+    return card;
+  }
+
+  ecomButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const action = btn.getAttribute("data-ecom");
+      if (action === "order") {
+        const sample = SAMPLE_ORDERS[(nextOrderId - 4108) % SAMPLE_ORDERS.length];
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>#${nextOrderId}</td>
+          <td>${sample.item}</td>
+          <td>${sample.total}</td>
+          <td><span class="pill-ok">Synced</span></td>
+        `;
+        ecomSheetBody.appendChild(tr);
+        appendEcomEvent(`
+          <div class="ecom-event-head">
+            <span class="pill-ok">TELEGRAM / SLACK ALERT</span>
+            <span class="msg-time">0ms monthly app fees</span>
+          </div>
+          <div>New Shopify order <strong>#${nextOrderId}</strong> (${sample.item}, ${sample.total}) logged to Google Sheets &amp; pushed to Telegram.</div>
+        `);
+        nextOrderId += 1;
+      } else if (action === "batch") {
+        if (batchTimer) window.clearInterval(batchTimer);
+        const card = appendEcomEvent(`
+          <div class="ecom-event-head">
+            <span class="pill-ok" data-batch-badge>RUNNING</span>
+            <span class="msg-time" data-batch-stat>Chunk 1/50 · 200 OK · 0 timeouts</span>
+          </div>
+          <div class="batch-bar"><div class="batch-fill" data-batch-fill></div></div>
+        `);
+        const badge = card.querySelector("[data-batch-badge]");
+        const stat = card.querySelector("[data-batch-stat]");
+        const fill = card.querySelector("[data-batch-fill]");
+        let chunk = 1;
+        const steps = [1, 12, 25, 38, 50];
+        let idx = 0;
+        fill.style.width = "8%";
+        batchTimer = window.setInterval(() => {
+          idx += 1;
+          if (idx >= steps.length) {
+            window.clearInterval(batchTimer);
+            batchTimer = null;
+            badge.textContent = "COMPLETE";
+            stat.textContent = "Chunk 50/50 · 5,000 SKUs · 200 OK · 0 timeouts";
+            fill.style.width = "100%";
+            return;
+          }
+          chunk = steps[idx];
+          stat.textContent = `Chunk ${chunk}/50 · 200 OK · 0 timeouts`;
+          fill.style.width = `${Math.round((chunk / 50) * 100)}%`;
+        }, 180);
+      } else if (action === "stock") {
+        const payload = JSON.stringify(
+          {
+            event: "low_stock_alert",
+            sku: "LINEN-BOW-04",
+            remaining: 3,
+            threshold: 5,
+            notify: ["telegram", "email"],
+          },
+          null,
+          2
+        );
+        appendEcomEvent(`
+          <div class="ecom-event-head">
+            <span class="pill-warn">LOW STOCK (&lt; 5 UNITS)</span>
+            <span class="msg-time">${nowTime()}</span>
+          </div>
+          <pre class="ecom-json">${payload}</pre>
+        `);
+      }
+    });
+  });
+
+  if (clearEcomBtn) {
+    clearEcomBtn.addEventListener("click", () => {
+      if (batchTimer) {
+        window.clearInterval(batchTimer);
+        batchTimer = null;
+      }
+      nextOrderId = 4108;
+      ecomSheetBody.innerHTML = `
+        <tr>
+          <td>#4107</td>
+          <td>Ceramic Vase Set</td>
+          <td>$64</td>
+          <td><span class="pill-ok">Synced</span></td>
+        </tr>
+      `;
+      ecomEvents.innerHTML = `
+        <div class="ecom-event">
+          <span class="pill-ok">READY</span>
+          <span>Click an action below to test live order sync, 5,000-SKU batching, or stock alerts.</span>
+        </div>
+      `;
+    });
+  }
 })();

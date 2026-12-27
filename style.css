@@ -474,6 +474,175 @@ h1 {
   background: rgba(255, 255, 255, 0.05);
 }
 
+/* Simulator Tabs & E-commerce Automation Panel */
+.sim-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #1a1b1e;
+  border-bottom: 1px solid var(--border);
+}
+
+.sim-tab {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 10px 12px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sim-tab:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.sim-tab.is-active {
+  color: #ffffff;
+  background: var(--surface);
+  border-bottom-color: var(--accent);
+}
+
+.sim-panel[hidden] {
+  display: none;
+}
+
+.ecom-badge {
+  background: var(--green);
+}
+
+.ecom-feed {
+  padding: 14px 16px;
+  height: 310px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ecom-sheet-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.ecom-pane-label {
+  padding: 7px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  background: #232529;
+}
+
+.ecom-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.79rem;
+}
+
+.ecom-table th,
+.ecom-table td {
+  padding: 6px 9px;
+  text-align: left;
+  border-bottom: 1px solid rgba(63, 65, 71, 0.55);
+  white-space: nowrap;
+}
+
+.ecom-table th {
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+}
+
+.ecom-table tr:last-child td {
+  border-bottom: none;
+}
+
+.pill-ok {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(35, 165, 90, 0.18);
+  color: #57f287;
+}
+
+.pill-warn {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(240, 178, 50, 0.18);
+  color: var(--amber);
+}
+
+.ecom-events {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ecom-event {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 11px;
+  font-size: 0.81rem;
+  color: #dbdee1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: msgIn 0.16s ease-out;
+}
+
+.ecom-event-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ecom-json {
+  margin: 0;
+  padding: 8px;
+  background: #1a1b1e;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #cdd2ff;
+  overflow-x: auto;
+}
+
+.batch-bar {
+  height: 6px;
+  background: #1a1b1e;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.batch-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--green);
+  transition: width 0.2s ease;
+}
+
+.ecom-btn {
+  font-family: var(--font-sans);
+  font-size: 0.79rem;
+}
+
 /* Services */
 .services {
   padding: 28px 0 42px;
