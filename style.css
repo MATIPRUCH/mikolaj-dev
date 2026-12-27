@@ -871,4 +871,8 @@ h1 {
   .cmd-clear {
     margin-left: 0;
   }
+  .ecom-btn {
+    flex: 1 1 100%;
+    white-space: normal;
+  }
 }
